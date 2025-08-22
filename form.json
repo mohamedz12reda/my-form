@@ -1,0 +1,439 @@
+{
+  "version": "1",
+  "actions": {
+    "loadData": {
+      "body": "\n    const [searchValue, loadCallback, currentDataLength] = e.args\n\n    fetch ('https://gist.githubusercontent.com/rogargon/5534902/raw/434445021e155240ca78e378f10f70391dd594ea/countries.json')\n        .then (data => data.json())\n        .then (data => {\n            const preparedData = data\n                .filter(value => value.toLowerCase().includes(searchValue.toLowerCase()))\n                .slice(currentDataLength, currentDataLength + 20)\n                .map(value => ({value, label: value}))\n\n            loadCallback(preparedData)        \n        })\n",
+      "params": {}
+    },
+    "showValidationResult": {
+      "body": "    const setVisible = (key, visible) => {\n        const componentStore = e.store.form.componentTree.findByKey(key)?.store\n        if (componentStore) {\n            componentStore.renderWhen = {value: visible}\n        }\n    }\n    const hasErrors = e.store.form.componentTree.hasErrors\n    setVisible('errorMessage', hasErrors)\n    setVisible('successMessage', !hasErrors)",
+      "params": {}
+    }
+  },
+  "tooltipType": "RsTooltip",
+  "errorType": "RsErrorMessage",
+  "form": {
+    "key": "screen 1",
+    "type": "Screen",
+    "props": {
+      "error": {
+        "value": {}
+      }
+    },
+    "children": [
+      {
+        "key": "Header",
+        "type": "RsHeader",
+        "props": {
+          "content": {
+            "value": "S Knees Man Project"
+          },
+          "headerSize": {
+            "value": "h4"
+          }
+        }
+      },
+      {
+        "key": "rsHeader1",
+        "type": "RsHeader",
+        "props": {
+          "headerSize": {
+            "value": "h5"
+          },
+          "content": {
+            "value": "Write prompts to summarize, rewrite, or classify attached reference text, ask open questions, brainstorming or chat with the model in your locale, context, and personal preferences."
+          }
+        }
+      },
+      {
+        "key": "Email hint",
+        "type": "RsLabel",
+        "props": {
+          "text": {
+            "value": "Make sure all data matches the Outlier data."
+          }
+        },
+        "css": {
+          "any": {
+            "object": {
+              "textAlign": "center",
+              "fontWeight": "bold"
+            }
+          }
+        },
+        "wrapperCss": {
+          "any": {
+            "object": {}
+          }
+        }
+      },
+      {
+        "key": "Main container",
+        "type": "RsContainer",
+        "props": {},
+        "css": {
+          "desktop": {
+            "string": "border: 1px solid lightgray;\nborder-radius: 6px;\npadding: 10px;"
+          }
+        },
+        "children": [
+          {
+            "key": "Name container",
+            "type": "RsContainer",
+            "props": {},
+            "css": {
+              "any": {
+                "object": {
+                  "flexDirection": "row"
+                }
+              }
+            },
+            "children": [
+              {
+                "key": "First name",
+                "type": "RsInput",
+                "props": {
+                  "label": {
+                    "value": "First name"
+                  }
+                },
+                "schema": {
+                  "type": "string",
+                  "validations": [
+                    {
+                      "key": "required"
+                    }
+                  ],
+                  "autoValidate": true
+                }
+              },
+              {
+                "key": "Last name",
+                "type": "RsInput",
+                "props": {
+                  "label": {
+                    "value": "Last name"
+                  }
+                },
+                "schema": {
+                  "type": "string",
+                  "validations": [
+                    {
+                      "key": "required"
+                    }
+                  ],
+                  "autoValidate": true
+                }
+              }
+            ]
+          },
+          {
+            "key": "Email",
+            "type": "RsInput",
+            "props": {
+              "label": {
+                "value": "outlier ai Email address"
+              },
+              "placeholder": {
+                "value": "Example@gmail.com"
+              }
+            },
+            "schema": {
+              "type": "string",
+              "validations": [
+                {
+                  "key": "email"
+                },
+                {
+                  "key": "required"
+                }
+              ]
+            }
+          },
+          {
+            "key": "password",
+            "type": "RsInput",
+            "props": {
+              "placeholder": {
+                "value": ""
+              },
+              "label": {
+                "value": "outlier ai password"
+              },
+              "passwordMask": {
+                "value": true
+              },
+              "disabled": {
+                "value": false
+              },
+              "readOnly": {
+                "value": false
+              }
+            },
+            "renderWhen": {
+              "value": ""
+            },
+            "schema": {
+              "validations": [
+                {
+                  "key": "required"
+                }
+              ]
+            }
+          },
+          {
+            "key": "Country 1",
+            "type": "RsDropdown",
+            "props": {
+              "label": {
+                "value": "Country / Region"
+              },
+              "data": {
+                "value": []
+              },
+              "defaultValue": {
+                "value": ""
+              },
+              "value": {
+                "value": ""
+              },
+              "placeholder": {
+                "value": "Enter country name"
+              },
+              "disableVirtualized": {
+                "value": true
+              }
+            },
+            "schema": {
+              "type": "string",
+              "validations": [
+                {
+                  "key": "required"
+                }
+              ],
+              "autoValidate": true
+            },
+            "events": {
+              "onLoadData": [
+                {
+                  "name": "loadData",
+                  "type": "code"
+                }
+              ]
+            }
+          },
+          {
+            "key": "Adress container",
+            "type": "RsContainer",
+            "props": {},
+            "css": {
+              "any": {
+                "object": {
+                  "flexDirection": "row"
+                }
+              }
+            },
+            "children": [
+              {
+                "key": "rsInput1",
+                "type": "RsInput",
+                "props": {
+                  "label": {
+                    "value": "outlier ID / referral ID"
+                  }
+                },
+                "schema": {
+                  "validations": [
+                    {
+                      "key": "required"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "Country container",
+            "type": "RsContainer",
+            "props": {},
+            "css": {
+              "any": {
+                "object": {
+                  "flexDirection": "row"
+                }
+              }
+            },
+            "children": [
+              {
+                "key": "rsInput2",
+                "type": "RsInput",
+                "props": {
+                  "label": {
+                    "value": "Referral name"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "key": "rsAutoComplete1",
+            "type": "RsAutoComplete",
+            "props": {
+              "className": {
+                "value": ""
+              },
+              "placeholder": {
+                "value": ""
+              },
+              "label": {
+                "value": "Do you have a strong command of the Arabic language — are you fluent in it?"
+              }
+            }
+          },
+          {
+            "key": "Checkbox container 1",
+            "type": "RsContainer",
+            "props": {},
+            "css": {
+              "desktop": {
+                "string": "gap: 0;"
+              }
+            },
+            "children": [
+              {
+                "key": "rsAutoComplete2",
+                "type": "RsAutoComplete",
+                "props": {
+                  "label": {
+                    "value": "How many projects have you successfully completed with a confidence level exceeding 80%?"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "key": "Checkbox container 2",
+            "type": "RsContainer",
+            "props": {},
+            "css": {
+              "desktop": {
+                "string": "gap: 0;"
+              }
+            },
+            "children": [
+              {
+                "key": "rsAutoComplete3",
+                "type": "RsAutoComplete",
+                "props": {
+                  "label": {
+                    "value": "Are you in the outlier marketplace?"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "key": "Checkbox container 3",
+            "type": "RsContainer",
+            "props": {},
+            "css": {
+              "desktop": {
+                "string": "gap: 0;"
+              }
+            },
+            "children": [
+              {
+                "key": "rsAutoComplete4",
+                "type": "RsAutoComplete",
+                "props": {
+                  "label": {
+                    "value": "Are you currently enrolled in any projects?"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "key": "Save button",
+            "type": "RsButton",
+            "props": {
+              "block": {
+                "value": false
+              },
+              "appearance": {
+                "value": "primary"
+              },
+              "children": {
+                "value": "Save"
+              },
+              "size": {
+                "value": "sm"
+              },
+              "loading": {
+                "computeType": "function",
+                "fnSource": "    return form.isValidating"
+              }
+            },
+            "events": {
+              "onClick": [
+                {
+                  "name": "validate",
+                  "type": "common"
+                },
+                {
+                  "name": "showValidationResult",
+                  "type": "code"
+                }
+              ]
+            }
+          },
+          {
+            "key": "errorMessage",
+            "type": "RsStaticContent",
+            "props": {
+              "content": {
+                "value": "Not all fields of the form are filled in correctly. Correct the values of the form fields and try again."
+              }
+            },
+            "css": {
+              "any": {
+                "string": "color: red;"
+              }
+            },
+            "renderWhen": {
+              "value": "false"
+            }
+          },
+          {
+            "key": "successMessage",
+            "type": "RsStaticContent",
+            "props": {
+              "content": {
+                "value": "The form has been sent, thank you!"
+              }
+            },
+            "css": {
+              "any": {
+                "string": "color: green;"
+              }
+            },
+            "renderWhen": {
+              "value": "false"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "localization": {},
+  "languages": [
+    {
+      "code": "en",
+      "dialect": "US",
+      "name": "English",
+      "description": "American English",
+      "bidi": "ltr"
+    }
+  ],
+  "defaultLanguage": "en-US"
+}
